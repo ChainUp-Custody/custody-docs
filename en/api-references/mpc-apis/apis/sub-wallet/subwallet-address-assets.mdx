@@ -1,7 +1,7 @@
 ---
 title: Get Address Assets
 api: GET /api/mpc/sub_wallet/address/assets
-description: "Query the available book balance for a specified address and coin."
+description: "Check the available balance for an address based on the address and cryptocurrency type."
 ---
 
 <Note>
@@ -20,7 +20,7 @@ This endpoint only supports balance queries for account-based addresses.
 
 #### Response Data Parameters
 <Expandable title="object">
-    <ResponseField name="normal_balance" type="string">Available book balance. Returns `0` if no balance record exists.</ResponseField>
+    <ResponseField name="normal_balance" type="string">Available balance. Returns `0` if no balance record exists.</ResponseField>
 </Expandable>
 
 
