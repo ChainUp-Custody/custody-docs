@@ -147,6 +147,7 @@
                                 "api-references/mpc-apis/apis/sub-wallet/subwallet-create-address",
                                 "api-references/mpc-apis/apis/sub-wallet/subwallet-get-address",
                                 "api-references/mpc-apis/apis/sub-wallet/subwallet-assets",
+                                "api-references/mpc-apis/apis/sub-wallet/subwallet-address-assets",
                                 "api-references/mpc-apis/apis/sub-wallet/subwallet-show-status",
                                 "api-references/mpc-apis/apis/sub-wallet/subwallet-address-info"
                             ]
