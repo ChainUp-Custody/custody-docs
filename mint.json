@@ -60,8 +60,7 @@
             "group": "产品介绍",
             "pages": [
                 "introduction/custody-solution/mpc-wallet",
-                "introduction/custody-solution/joint-custody",
-                "introduction/custody-solution/wapi"
+                "introduction/custody-solution/joint-custody"
             ]
         },
         {
@@ -313,28 +312,6 @@
                     ]
                 },
                 "api-references/custody-apis/err-code"
-            ]
-        },
-        {
-            "group": "Custody WAPI",
-            "pages": [
-                "api-references/bass-apis/prepare",
-                "api-references/bass-apis/scheme",
-                "api-references/bass-apis/sdk",
-                {
-                    "group": "API文档",
-                    "pages": [
-                        "api-references/bass-apis/apis/description",
-                        "api-references/bass-apis/apis/address-register",
-                        "api-references/bass-apis/apis/address-available",
-                        "api-references/bass-apis/apis/deposit-notify",
-                        "api-references/bass-apis/apis/withdraw-consume",
-                        "api-references/bass-apis/apis/withdraw-notify",
-                        "api-references/bass-apis/apis/internal-notify",
-                        "api-references/bass-apis/apis/withdraw-cancel"
-                    ]
-                },
-                "api-references/bass-apis/err-code"
             ]
         },
         {
