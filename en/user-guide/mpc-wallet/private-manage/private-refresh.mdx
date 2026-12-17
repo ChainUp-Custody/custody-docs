@@ -1,0 +1,127 @@
+---
+title: Private Key Refresh
+---
+
+## I. Function Introduction
+
+Private key refresh updates a workspace's private key. **The workspace's wallet addresses remain unchanged.** You can refresh one workspace or use **Batch private key refresh** to refresh multiple eligible workspaces.
+
+<Warning>
+Create a new backup after every successful refresh. Each successfully refreshed workspace must have at least one valid new backup before you can use its private key to sign transactions or transfer funds.
+</Warning>
+
+## II. Operation Procedure
+
+### Refresh a Single Workspace
+
+<Steps>
+<Step title="Open Key Refresh">
+Open the Custody app and go to **Security → Private Key**. Find the workspace, check its name and ID, and select **Key Refresh** on its card.
+
+<img src="/images/user-guide/private-refresh/en/single-entry.jpg" alt="Select Key Refresh on the workspace card" width="260" />
+</Step>
+
+<Step title="Confirm the Refresh and Complete Verification">
+Read the **Key Refresh Reminder**, check the workspace name and ID, and select **Confirm**. Select **Cancel** if you do not want to proceed.
+
+In **Security Verification**, enter the private key password and GA code as prompted, then select **Confirm**.
+
+<CardGroup cols={2}>
+  <img src="/images/user-guide/private-refresh/en/single-confirm.jpg" alt="Review the Key Refresh Reminder" width="260" />
+  <img src="/images/user-guide/private-refresh/en/single-verification.jpg" alt="Enter the private key password and GA code" width="260" />
+</CardGroup>
+</Step>
+
+<Step title="Wait for the Refresh and Create a New Backup">
+After verification, wait for the refresh to finish. Keep the app open and stay connected. Do not submit the request again, exit the app, or lock your screen while the refresh is in progress.
+
+After a successful refresh, the **Select private key backup mode** screen opens. Select an available method and create a new backup. See **Back Up After a Refresh** below.
+
+<img src="/images/user-guide/private-refresh/en/single-backup.jpg" alt="Select a new backup method after refreshing one workspace" width="260" />
+</Step>
+</Steps>
+
+### Batch Private Key Refresh
+
+<Steps>
+<Step title="Open Batch Private Key Refresh">
+On the **Private Key** screen, select **Batch private key refresh** under **Workspace private key management**.
+
+Read the **Key Refresh Reminder**, select **I Understand**, and select **Refresh** to open **Verify and refresh the private key**. Select **Cancel** if you do not want to proceed.
+
+<CardGroup cols={2}>
+  <img src="/images/user-guide/private-refresh/en/batch-entry.png" alt="Open Batch private key refresh" width="260" />
+  <img src="/images/user-guide/private-refresh/en/batch-confirm.png" alt="Select I Understand and Refresh" width="260" />
+</CardGroup>
+</Step>
+
+<Step title="Verify Workspace Passwords">
+Workspaces are listed automatically; you do not need to select them manually. Workspaces marked **Private key unavailable** are excluded from this refresh.
+
+Select **Verify** beside an eligible workspace. Enter its private key password and select **Verify**. The workspace displays **Verified** when verification succeeds.
+
+If other eligible workspaces use the same private key password, the app checks them as well and marks those that pass as **Verified**.
+
+<CardGroup cols={2}>
+  <img src="/images/user-guide/private-refresh/en/batch-workstations.png" alt="Review eligible workspaces and workspaces with an unavailable private key" width="260" />
+  <img src="/images/user-guide/private-refresh/en/batch-password.png" alt="Verify the workspace private key password" width="260" />
+</CardGroup>
+</Step>
+
+<Step title="Submit the Refresh and Complete Verification">
+Review the verified workspaces, then select **Refresh (N)**. N is the number of workspaces included in this request. The button remains disabled until at least one workspace passes verification.
+
+In **Security Verification**, enter your **GA code** and select **Confirm**. Only workspaces with an available private key and a verified password are included.
+
+<CardGroup cols={2}>
+  <img src="/images/user-guide/private-refresh/en/batch-verified.png" alt="Check verified workspaces and the refresh count" width="260" />
+  <img src="/images/user-guide/private-refresh/en/batch-security.png" alt="Enter the GA code to submit the batch refresh" width="260" />
+</CardGroup>
+</Step>
+
+<Step title="Check Progress and Create New Backups">
+The progress panel shows **Processed** and each workspace's refresh status. Keep the app open and stay connected. Do not exit the app or lock your screen until the refresh finishes.
+
+When all workspaces in the request have been refreshed successfully, the **Select private key backup mode** screen opens. Create at least one new backup for each successfully refreshed workspace.
+
+<CardGroup cols={2}>
+  <img src="/images/user-guide/private-refresh/en/batch-progress.png" alt="Check the progress of the batch refresh" width="260" />
+  <img src="/images/user-guide/private-refresh/en/batch-backup.png" alt="Choose a backup method after the batch refresh" width="260" />
+</CardGroup>
+</Step>
+</Steps>
+
+### Back Up After a Refresh
+
+On **Select private key backup mode**, choose an available cloud backup method or **Local backup**. Select **Backup** for one workspace or **Backup all** for a batch.
+
+- **Cloud backup:** Choose the iCloud or Google Drive option provided on the screen. Follow the prompts to authorize access and complete the backup. Check that the backup succeeds.
+- **Local backup:** Follow the prompts to select a workspace, check its name and ID, record the recovery phrase, and complete verification. Repeat for any remaining workspaces that need a backup.
+
+For detailed instructions, see [Private Key Backup](/user-guide/mpc-wallet/private-manage/private-backup).
+
+<Warning>
+Do not uninstall the app or clear its data before completing a new backup. If the private key on this device is lost and no other usable copy exists, it cannot be recovered. Store your recovery phrase securely offline and do not share it with anyone.
+</Warning>
+
+## III. Frequently Asked Questions
+
+<Accordion title="Will a refresh change my wallet addresses?">
+No. The workspace's wallet addresses remain unchanged.
+</Accordion>
+
+<Accordion title="Can I use a backup created before the refresh?">
+Use a new backup created after this refresh. An earlier backup does not fulfill the new backup requirement.
+</Accordion>
+
+<Accordion title="Why were some workspaces excluded from the batch refresh?">
+Workspaces with an unavailable private key or an unverified password are excluded. Follow the on-screen instructions to address the private key issue or verify the password before trying again.
+</Accordion>
+
+<Accordion title="Should I submit again if my network connection is interrupted?">
+Check the status of the original request first. If it is still processing, wait for the result and do not submit again. Retry only after the operation is confirmed to have failed.
+</Accordion>
+
+<Accordion title="Can I leave the backup flow after a successful refresh?">
+You can confirm that you want to exit when prompted. Completed backups are retained. Workspaces without a new backup remain pending and cannot use their private keys to sign transactions or transfer funds. Return to **Private Key** and complete the remaining backups promptly.
+</Accordion>
