@@ -1,0 +1,130 @@
+---
+title: 私钥刷新
+---
+
+## I. 功能简介
+
+私钥刷新用于更新工作站的私钥，**工作站的钱包地址保持不变**。您可以刷新单个工作站，也可以通过「批量私钥刷新」处理多个符合条件的工作站。
+
+<Warning>
+每次刷新成功后，都需要重新备份。每个刷新成功的工作站至少完成一种有效的新备份后，才可继续使用私钥签名或转账。
+</Warning>
+
+## II. 操作流程
+
+### 单个工作站刷新
+
+<Steps>
+<Step title="打开私钥刷新功能">
+打开 Keysecure APP，进入「安全」→「私钥管理」。找到需要刷新的工作站，核对工作站名称及 ID，点击该工作站下方的「私钥刷新」。
+
+<CardGroup cols={2}>
+  <img src="/images/user-guide/private-refresh/zh/security-entry.jpg" alt="在安全页面进入私钥管理" width="260" />
+  <img src="/images/user-guide/private-refresh/zh/single-entry.png" alt="在工作站卡片中点击私钥刷新" width="260" />
+</CardGroup>
+</Step>
+
+<Step title="确认刷新并完成安全验证">
+阅读「私钥刷新提醒」，核对工作站名称及 ID，点击「确认」。如暂不操作，点击「取消」返回。
+
+在「安全验证」弹窗中，按页面提示输入私钥密码和谷歌验证码，点击「确定」。
+
+<CardGroup cols={2}>
+  <img src="/images/user-guide/private-refresh/zh/single-confirm.jpg" alt="核对单个工作站的私钥刷新提醒" width="260" />
+  <img src="/images/user-guide/private-refresh/zh/single-verification.jpg" alt="输入私钥密码和谷歌验证码完成安全验证" width="260" />
+</CardGroup>
+</Step>
+
+<Step title="等待刷新并完成新备份">
+验证通过后，等待系统完成刷新。刷新期间请保持网络连接和 APP 持续运行，不要重复提交、退出 APP 或锁定屏幕。
+
+刷新成功后，进入「选择私钥备份方式」页面。选择可用的方式完成新备份，具体操作请参考下方「刷新后备份」。
+
+<img src="/images/user-guide/private-refresh/zh/single-backup.jpg" alt="单个工作站刷新成功后选择新的备份方式" width="260" />
+</Step>
+</Steps>
+
+### 批量私钥刷新
+
+<Steps>
+<Step title="打开批量私钥刷新功能">
+进入「私钥管理」，在「工作站私钥管理」下点击「批量私钥刷新」。
+
+阅读「私钥刷新提醒」，勾选「我已了解」，点击「去刷新」，进入「验证并刷新私钥」页面。如暂不操作，点击「取消」。
+
+<CardGroup cols={2}>
+  <img src="/images/user-guide/private-refresh/zh/batch-entry.jpg" alt="在工作站私钥管理下点击批量私钥刷新" width="260" />
+  <img src="/images/user-guide/private-refresh/zh/batch-confirm.jpg" alt="勾选我已了解后点击去刷新" width="260" />
+</CardGroup>
+</Step>
+
+<Step title="验证工作站私钥密码">
+页面自动列出工作站，无需手动勾选，并按「可刷新的工作站」「不可刷新的工作站」分组。显示「私钥不可用」的工作站不参与本次刷新。
+
+点击可刷新工作站右侧的「验证」，输入该工作站的私钥密码，点击「验证」。验证通过后，工作站显示「已验证」。
+
+如果多个符合条件的工作站使用同一私钥密码，系统会一并校验，验证通过的工作站同步显示「已验证」。
+
+<CardGroup cols={2}>
+  <img src="/images/user-guide/private-refresh/zh/batch-workstations.jpg" alt="查看可刷新和不可刷新的工作站" width="260" />
+  <img src="/images/user-guide/private-refresh/zh/batch-password.jpg" alt="验证工作站的私钥密码" width="260" />
+</CardGroup>
+</Step>
+
+<Step title="提交刷新并完成安全验证">
+核对已验证的工作站，点击底部「刷新（N）」。N 为本次实际提交的工作站数量；尚无工作站验证通过时，按钮不可点击。
+
+在「安全验证」弹窗中输入谷歌验证码，点击「确定」。只有私钥可用且密码验证通过的工作站参与本次刷新。
+
+<CardGroup cols={2}>
+  <img src="/images/user-guide/private-refresh/zh/batch-verified.jpg" alt="核对已验证的工作站及刷新数量" width="260" />
+  <img src="/images/user-guide/private-refresh/zh/batch-security.jpg" alt="提交批量刷新时验证谷歌验证码" width="260" />
+</CardGroup>
+</Step>
+
+<Step title="查看刷新进度并完成备份">
+提交后，页面显示「已处理」进度和各工作站的刷新状态。请保持网络连接和 APP 持续运行，刷新完成前不要退出 APP 或锁定屏幕。
+
+本批工作站全部刷新成功后，进入「选择私钥备份方式」页面。请为每个刷新成功的工作站至少完成一种新备份。
+
+<CardGroup cols={2}>
+  <img src="/images/user-guide/private-refresh/zh/batch-progress.jpg" alt="查看批量私钥刷新进度" width="260" />
+  <img src="/images/user-guide/private-refresh/zh/batch-backup.jpg" alt="批量刷新成功后为工作站选择备份方式" width="260" />
+</CardGroup>
+</Step>
+</Steps>
+
+### 刷新后备份
+
+在「选择私钥备份方式」页面，选择可用的云端备份或手动／本地备份。单个工作站点击对应方式下的「备份」；批量备份点击对应方式下的「全部备份」。
+
+- **云端备份：** 选择页面提供的 iCloud 或 Google Drive，按提示完成授权及备份，确认备份成功。
+- **手动／本地备份：** 按页面提示选择工作站、核对名称及 ID，记录助记词并完成验证。需要备份多个工作站时，依次完成其余工作站的备份。
+
+详细备份操作请参考[私钥备份](/user-guide/mpc-wallet/private-manage/private-backup)。
+
+<Warning>
+完成新备份前，请勿卸载 APP 或清除应用数据。如果本机私钥丢失，且没有其他可用副本，私钥将无法恢复。请将助记词妥善保存在安全的离线环境中，不要向他人分享。
+</Warning>
+
+## III. 常见问题
+
+<Accordion title="私钥刷新会改变钱包地址吗？">
+不会。刷新后，工作站的钱包地址保持不变。
+</Accordion>
+
+<Accordion title="刷新后，还能使用之前的备份吗？">
+请使用本次刷新后生成的新备份。原有备份不能替代本次备份要求。
+</Accordion>
+
+<Accordion title="为什么部分工作站没有参与批量刷新？">
+「不可刷新的工作站」以及尚未通过私钥密码验证的工作站不会参与本次刷新。请根据页面提示处理私钥不可用的原因，或重新验证密码后再操作。
+</Accordion>
+
+<Accordion title="刷新过程中网络中断，是否需要重新提交？">
+请先查看原操作的处理结果。仍在处理中时，请等待结果，不要重复提交；明确失败后再重试。
+</Accordion>
+
+<Accordion title="刷新成功后，可以暂时退出备份吗？">
+可以按退出提醒确认退出。已完成的备份进度会保留，未完成备份的工作站仍处于待备份状态，暂时无法使用私钥签名或转账。请及时返回「私钥管理」完成备份。
+</Accordion>
