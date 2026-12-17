@@ -431,6 +431,7 @@
                 "group": "私钥管理",
                 "pages": [
                   "user-guide/mpc-wallet/private-manage/private-backup",
+                  "user-guide/mpc-wallet/private-manage/private-refresh",
                   "user-guide/mpc-wallet/private-manage/private-recover",
                   "user-guide/mpc-wallet/private-manage/off-line-tool"
                 ]
