@@ -4,6 +4,10 @@ api: POST /api/mpc/sub_wallet/create/address
 description: "Create an address for a specified coin; a single wallet can create multiple coin addresses, and multiple Memos will be created for the Memo type."
 ---
 
+Requires **Full access**. [API permissions](/api-references/mpc-apis/apis/permissions)
+
+To look up an existing address, use [Query Wallet Address](/api-references/mpc-apis/apis/sub-wallet/subwallet-get-address).
+
 #### Request Parameters
 <ParamField query="sub_wallet_id" type="integer" required>
     Wallet id

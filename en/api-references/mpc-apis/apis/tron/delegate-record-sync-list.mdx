@@ -4,6 +4,8 @@ api: "GET /api/mpc/tron/delegate/sync_trans_list"
 description: "Obtain the record of TRON transaction resource purchases following a specific transaction ID for all wallets under the wrokspace."
 ---
 
+Available with **Read-only** or **Full access**. [API permissions](/api-references/mpc-apis/apis/permissions)
+
 #### Request Parameters
 <ParamField query="max_id" type="string" required>
     The starting ID for TRON resource purchase transaction records, for example, 100, where the system will return all transaction information following ID 101.

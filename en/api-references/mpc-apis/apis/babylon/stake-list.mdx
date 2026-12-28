@@ -4,6 +4,8 @@ api: GET /api/mpc/babylon/stake_list
 description: "Get stake records greater than a specific stake_id, returning 20 pieces of data each time"
 ---
 
+Available with **Read-only** or **Full access**. [API permissions](/api-references/mpc-apis/apis/permissions)
+
 #### Request Parameters
 <ParamField query="max_id" type="string" required>
     The starting stake_id of the stake record, for example 100, the system will return the 20 transaction information after 100

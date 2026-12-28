@@ -2,15 +2,19 @@
 title: Preparation
 ---
 
-Before system development, the workspace needs to complete the following preparations.
+## Create an API
 
-## Create API
+Sign in to the [Keysecure console](https://www.keysecure.io/login), open the target workspace, go to API Management, and select Create API.
 
-The workspace owner should log in to the [Keysecure  Console](https://www.keysecure.io/login) System and create an API on the API Management page.
+MPC APIs support **Read-only** and **Full access**. Use the [Endpoint permissions](/api-references/mpc-apis/apis/permissions) table to choose the level you need.
 
-<div className="w-full flex items-center justify-center">
-    <img src="/images/apis/1e65ef4c-74a1-417c-93cf-bac062498a37.png" width="600"/>
-</div>
+Each workspace supports up to five Read-only APIs and one Full access API. Disabled APIs count toward the limit. Pending requests reserve a slot until approved, rejected, or canceled. Rejected or canceled requests release the slot.
+
+You cannot change the permission after creation. To use a different permission, create a new API and submit it for approval.
+
+Follow the prompts to configure the IP allowlist and the client system RSA public key. Enter 1 to 10 IPv4 addresses, separated by commas.
+
+Submit the request for approval. Once approved, the system attempts to enable the API automatically. Check the status of the corresponding APPID in API Management and wait until it shows Enabled before making requests.
 
 ### About RSA Public Key
 To ensure secure data transmission, Keysecure  uses the `RSA-2048` **PKCS#8** key format for asymmetric encryption of API request and response data. The public key is used to decrypt request data and needs to be uploaded to Keysecure , while the private key is used to encrypt data and is configured by the client on the corresponding server and securely stored.
@@ -32,6 +36,9 @@ Co-Signer has a built-in command for generating RSA public-private keys, which i
 
 
 ### Callback Notifications
+
+Use domain names for the transaction status notification URL and the Co-Signer endpoint. IP addresses and localhost are not supported.
+
 The system currently supports three types of callback services: `Transaction Status Callback`, `Signature Callback`, and `Transaction Approval Callback`.
 
 * **Transaction Status Callback**: Keysecure  will notify the client of the latest status of an order when processing is completed (e.g. receiving, transfer orders). The client configures this callback address on the Keysecure  platform on the Create API page under Transaction Status Notification Address.

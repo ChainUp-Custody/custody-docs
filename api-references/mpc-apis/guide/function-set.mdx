@@ -2,15 +2,19 @@
 title: 功能配置
 ---
 
-在系统开发之前，需要先对钱包进行以下准备工作：
+## I. 创建 API
 
-## I. 创建API
+登录 [Keysecure 控制台](https://www.keysecure.io/login)，进入目标工作站，打开「API 管理」，点击「创建 API」。
 
-请工作站创建者登录[Keysecure 控制台系统](https://www.keysecure.io/login)，在API管理页面创建API；
+MPC API 支持**只读权限**和**全权限**。请参考 [API 权限清单](/api-references/mpc-apis/apis/permissions)，按业务需求选择权限。
 
-<div className="w-full flex items-center justify-center">
-    <img src="/images/apis/ef8ffdeb-40d1-41b4-9d6b-dec89bec5880.png" width="600"/>
-</div>
+每个工作站最多可创建 5 个只读 API 和 1 个全权限 API。已停用的 API 仍占用名额。创建申请在审批期间预占名额，申请被拒绝或取消后释放。
+
+API 创建后无法更改权限类型。如需其他权限，请新建 API 并提交审批。
+
+按页面提示配置 IP 白名单和客户系统 RSA 公钥。请绑定 1 至 10 个 IPv4 地址，多个地址用英文逗号分隔。
+
+提交申请后，审批通过时系统会自动尝试启用该 API。请在「API 管理」列表中核对对应 APPID 的状态，显示「已启用」后再调用。
 
 ### 关于RSA公钥
 为了保证数据传输安全，Keysecure 采用 `RSA-2048` **PKCS#8** 密钥格式的非对称加密算法对 API 请求和响应的数据进行加解密；其中公钥用于解密请求数据需要上传到Keysecure ，私钥用于加密数据由客户自行配置到对应服务器并妥善保管；
@@ -32,6 +36,9 @@ Co-Signer内置生成RSA公私钥命令，仅限Co-Signer使用，请参考[Co-S
 
 
 ### 关于回调通知
+
+填写交易状态通知地址和 Co-Signer 接口地址时，请使用域名，不支持 IP 地址或 localhost。
+
 目前系统支持三种业务类型回调服务；`交易状态回调`、`签名回调`、`交易审批回调`
 
 其中交易状态回调地址、签名回调是由客户在Keysecure 平台配置，且由Keysecure 主动触发，交易审批回调地址由客户在Co-Signer程序内配置，且由Co-Signer主动触发

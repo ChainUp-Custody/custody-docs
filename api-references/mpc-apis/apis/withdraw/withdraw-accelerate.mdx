@@ -4,6 +4,8 @@ api: POST /api/mpc/billing/withdraw_accelerate
 description: "对支付中的交易提高矿工费，并重新广播交易"
 ---
 
+仅支持 **全权限**。 [API 权限](/api-references/mpc-apis/apis/permissions)
+
 #### 请求参数数据结构
 <ParamField query="withdraw_id" type="integer" required>
     转账ID；babylon交易支持stake_id

@@ -4,6 +4,8 @@ api: GET /api/mpc/auto_collect/sub_wallets
 description: "获取币种的归集钱包及加油站"
 ---
 
+支持 **只读权限** 和 **全权限**。 [API 权限](/api-references/mpc-apis/apis/permissions)
+
 #### 请求参数数据结构
 <ParamField query="symbol" type="integer" required>
     币种唯一标识，例：`USDTERC20`

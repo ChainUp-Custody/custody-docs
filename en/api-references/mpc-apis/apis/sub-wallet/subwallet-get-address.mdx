@@ -4,6 +4,10 @@ api: POST /api/mpc/sub_wallet/get/address/list
 description: "List of wallet addresses"
 ---
 
+Available with **Read-only** or **Full access**. [API permissions](/api-references/mpc-apis/apis/permissions)
+
+This endpoint returns existing addresses. To generate one, use [Create Wallet Address](/api-references/mpc-apis/apis/sub-wallet/subwallet-create-address).
+
 #### Request Parameters
 <ParamField query="sub_wallet_id" type="integer" required>
     Wallet id

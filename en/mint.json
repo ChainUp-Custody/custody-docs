@@ -140,6 +140,7 @@
                     "group": "API Interface",
                     "pages": [
                         "api-references/mpc-apis/apis/description",
+                        "api-references/mpc-apis/apis/permissions",
                         {
                             "group": "Workspace",
                             "pages": [

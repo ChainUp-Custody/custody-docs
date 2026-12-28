@@ -4,6 +4,8 @@ api: GET /api/mpc/billing/sync_withdraw_list
 description: "Get the transfer records after a specific transaction ID for all wallets under the workspace "
 ---
 
+Available with **Read-only** or **Full access**. [API permissions](/api-references/mpc-apis/apis/permissions)
+
 #### Request Parameters
 <ParamField query="max_id" type="string" required>
     transfer record initial id, for example 100, the system will return all transaction information after 100.

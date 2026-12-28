@@ -1,0 +1,114 @@
+---
+title: API Permissions
+description: "Choose a permission and check which endpoints your application can call."
+---
+
+Choose an MPC API permission based on the endpoints you need.
+
+- With **Read-only**, you can call only the endpoints marked “Yes” in the Read-only column.
+- With **Full access**, you can call every endpoint listed on this page.
+
+Each API has its own `app_id`. New APIs default to Read-only. Both permissions require authentication and are limited to authorized data. Transactions initiated with Full access remain subject to applicable approval and signing rules.
+
+## Endpoint permissions
+
+Read-only allows 22 of the 34 endpoints below. Full access allows all 34. Select an endpoint to view its path and examples.
+
+<Note>
+The HTTP method alone does not determine the required permission. [Query Wallet Address](/api-references/mpc-apis/apis/sub-wallet/subwallet-get-address) and [Get NFT Information](/api-references/mpc-apis/apis/nft/nft-info) both use POST and accept Read-only credentials.
+</Note>
+
+<div className="mpc-permissions">
+
+### Workspace
+
+| Endpoint | Method | Read-only | Full access |
+| :--- | :--- | :---: | :---: |
+| [Get Supported Networks](/api-references/mpc-apis/apis/wallet/open-coin) | GET | Yes | Yes |
+| [Get MPC Workspace Coin Details](/api-references/mpc-apis/apis/wallet/coin-list) | GET | Yes | Yes |
+| [Get Latest Block Height](/api-references/mpc-apis/apis/wallet/chain-height) | GET | Yes | Yes |
+| [Estimated Mining Fee For Transfer](/api-references/mpc-apis/apis/wallet/minner-fee) | GET | Yes | Yes |
+
+### Wallets
+
+| Endpoint | Method | Read-only | Full access |
+| :--- | :--- | :---: | :---: |
+| [Create Wallet](/api-references/mpc-apis/apis/sub-wallet/subwallet-create) | POST | No | Yes |
+| [Create Wallet Address](/api-references/mpc-apis/apis/sub-wallet/subwallet-create-address) | POST | No | Yes |
+| [Query Wallet Address](/api-references/mpc-apis/apis/sub-wallet/subwallet-get-address) | POST | Yes | Yes |
+| [Get Wallet Assets](/api-references/mpc-apis/apis/sub-wallet/subwallet-assets) | GET | Yes | Yes |
+| [Get Address Assets](/api-references/mpc-apis/apis/sub-wallet/subwallet-address-assets) | GET | Yes | Yes |
+| [Modify the Wallet Display Status](/api-references/mpc-apis/apis/sub-wallet/subwallet-show-status) | POST | No | Yes |
+| [Verify Address Information](/api-references/mpc-apis/apis/sub-wallet/subwallet-address-info) | GET | Yes | Yes |
+
+### Transfers
+
+| Endpoint | Method | Read-only | Full access |
+| :--- | :--- | :---: | :---: |
+| [Transfer (Withdrawal)](/api-references/mpc-apis/apis/withdraw/withdraw) | POST | No | Yes |
+| [Get Transfer Records](/api-references/mpc-apis/apis/withdraw/withdraw-list) | GET | Yes | Yes |
+| [Synchronize Transfer Records](/api-references/mpc-apis/apis/withdraw/withdraw-sync-list) | GET | Yes | Yes |
+| [Accelerate Transfer (Withdrawal)](/api-references/mpc-apis/apis/withdraw/withdraw-accelerate) | POST | No | Yes |
+
+### Deposits
+
+| Endpoint | Method | Read-only | Full access |
+| :--- | :--- | :---: | :---: |
+| [Get Receiving records](/api-references/mpc-apis/apis/deposit/deposit-list) | GET | Yes | Yes |
+| [Sync Receiving record](/api-references/mpc-apis/apis/deposit/deposit-sync-list) | GET | Yes | Yes |
+
+### Auto-sweep
+
+| Endpoint | Method | Read-only | Full access |
+| :--- | :--- | :---: | :---: |
+| [Get Auto-Sweep Wallets](/api-references/mpc-apis/apis/consolidation/consolidation-subwallet) | GET | Yes | Yes |
+| [Configure Auto-Sweep for Coin](/api-references/mpc-apis/apis/consolidation/consolidation-symbol-set) | POST | No | Yes |
+| [Sync Auto Sweeping Records](/api-references/mpc-apis/apis/consolidation/consolidation-sync-list) | GET | Yes | Yes |
+
+### Web3 transactions
+
+| Endpoint | Method | Read-only | Full access |
+| :--- | :--- | :---: | :---: |
+| [Create Web3 Transaction](/api-references/mpc-apis/apis/web3/web3-create) | POST | No | Yes |
+| [Web3 Transaction Speed Up](/api-references/mpc-apis/apis/web3/web3-pending) | POST | No | Yes |
+| [Get Web3 Transaction Records](/api-references/mpc-apis/apis/web3/web3-record-list) | GET | Yes | Yes |
+| [Sync Web3 Transaction Records](/api-references/mpc-apis/apis/web3/web3-record-sync-list) | GET | Yes | Yes |
+
+### NFT
+
+| Endpoint | Method | Read-only | Full access |
+| :--- | :--- | :---: | :---: |
+| [Get NFT Information](/api-references/mpc-apis/apis/nft/nft-info) | POST | Yes | Yes |
+
+### Babylon staking
+
+| Endpoint | Method | Read-only | Full access |
+| :--- | :--- | :---: | :---: |
+| [Stake](/api-references/mpc-apis/apis/babylon/stake) | POST | No | Yes |
+| [Unstake](/api-references/mpc-apis/apis/babylon/unstake) | POST | No | Yes |
+| [Unbond](/api-references/mpc-apis/apis/babylon/unbond) | POST | No | Yes |
+| [Get stake record list](/api-references/mpc-apis/apis/babylon/stake-list) | GET | Yes | Yes |
+| [Get stake record details by stake_id](/api-references/mpc-apis/apis/babylon/stake-details) | GET | Yes | Yes |
+| [Get stake record details by request_id](/api-references/mpc-apis/apis/babylon/stake-details-by-req-id) | GET | Yes | Yes |
+
+### TRON resources
+
+| Endpoint | Method | Read-only | Full access |
+| :--- | :--- | :---: | :---: |
+| [Purchase TRON resources](/api-references/mpc-apis/apis/tron/delegate-create) | POST | No | Yes |
+| [List TRON resource purchases](/api-references/mpc-apis/apis/tron/delegate-record-list) | GET | Yes | Yes |
+| [Sync TRON resource purchases](/api-references/mpc-apis/apis/tron/delegate-record-sync-list) | GET | Yes | Yes |
+
+</div>
+
+## Frequently asked questions
+
+<Accordion title="Can I change permissions after creation?">
+You cannot change the permission after creation. To use a different permission, create a new API and submit it for approval.
+</Accordion>
+
+<Accordion title="Do I need a Co-Signer for a Read-only API?">
+Read-only APIs do not require a transaction notification URL or Co-Signer configuration.
+</Accordion>
+
+[Configure an API](/user-guide/mpc-wallet/api-integration/api) · [Integration testing](/api-references/mpc-apis/guide/test-flow)

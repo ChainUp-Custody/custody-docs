@@ -6,64 +6,54 @@ title: API配置
 
 Keysecure为用户提供了强大且易于集成的API工具，可以帮助您自动化工作流程、快速创建并配置钱包并接收有关钱包各类信息。无论是自动化钱包管理、交易流程，还是快速查看交易信息，都能通过API实现。
 
+MPC API 支持**只读权限**和**全权限**。请参考 [API 权限清单](/api-references/mpc-apis/apis/permissions)，按业务需求选择权限。
+
+每个工作站最多可创建 5 个只读 API 和 1 个全权限 API。创建时默认选择只读权限。已停用的 API 仍占用名额。创建申请在审批期间预占名额，申请被拒绝或取消后释放。
+
 ## II. 操作流程
 
 <Steps>
+<Step title="选择工作站和权限">
+在 Keysecure Web 端进入目标工作站，打开「API 管理」，点击「创建 API」。选择权限，按页面提示配置 IP 白名单和客户系统 RSA 公钥。
 
-<Step title="配置API">
-您可以在Keysecure的Web端方便地配置MPC系统的API信息，实现更灵活的钱包管理。
-
-<div className="w-full flex items-center justify-center">
-    <img src="/images/user-guide/api1cn.png"/>
-</div>
-
-
-
-<Warning>
-**重要提示**
-一个MPC工作站仅能配置一个API。为确保API功能生效，API配置需要与Co-Signer配置同步进行。只有钱包创建者才可配置API信息，编辑修改信息需要通过GA验证。请参考[API文档](/api-references/intro/custody-apis)，详细了解如何有效地对接API。
-</Warning>
-
+API 创建后无法更改权限类型。如需其他权限，请新建 API 并提交审批。
 </Step>
 
+<Step title="填写配置信息">
+请绑定 1 至 10 个 IPv4 地址，多个地址用英文逗号分隔。
 
-<Step title="API字段填写">
-请填写以下API信息并提交新增API申请，等待工作站策略审批员审批通过后，API才可生效。
+- **只读权限**无需配置交易状态通知地址或 Co-Signer。
+- **全权限**请根据业务需求，按页面提示完成相关配置。
 
-
-* **绑定IP地址：** 指定API接口监听的IP地址，只允许特定IP范围的请求。
-
-* **交易状态通知地址：** 用于接收交易状态通知的URL地址。
-
-* **Co-Signer接口地址：** 指定Co-Signer服务的API接口地址，确保正常的Co-Signer服务调用。
-
-* **Co-Signer RSA公钥：** 用于加密和解密相关数据。确保正确的RSA公钥有助于维护通信的安全性。
-
-* **客户系统RSA公钥：** 用于加密敏感信息并确保只有客户系统能够解密。提供正确的RSA公钥有助于保护通信过程中的数据安全。
-
-* **备注：** 记录与API配置相关的附加信息，方便管理员和开发者理解配置的特殊要求或约定。
-
-<div className="w-full flex items-center justify-center">
-    <img src="/images/user-guide/api2webcn.png"/>
-</div>
-
-
+填写交易状态通知地址和 Co-Signer 接口地址时，请使用域名，不支持 IP 地址或 localhost。
 </Step>
 
-<Step title="编辑或停用API">
-创建或修改API需要经过工作站策略审批员审批确认，停用或启用API则无需审批。
-
-<Tip> 
-想要了解工作站策略，请访问 [策略引擎-工作站策略](/help-center/manage-mpc/strategy/workspace)。
-</Tip>
-
-
-
-
+<Step title="提交审批并核对状态">
+提交申请后，审批通过时系统会自动尝试启用该 API。请在「API 管理」列表中核对对应 APPID 的状态，显示「已启用」后再调用。
 </Step>
 </Steps>
 
+### 管理已有 API
+
+只读权限推出前已创建的 API 保留全权限，原 APPID、凭证及启停状态不变。
+
+在「API 管理」中按 APPID 找到目标 API。修改配置或重新启用已停用的 API 时，需按工作站策略提交审批。审批详情会显示权限类型。修改配置获批后，API 保持原有启停状态。
+
+[工作站策略](/help-center/manage-mpc/strategy/workspace)
+
 ## III. 常见问题
+
+<Accordion title="创建后可以切换权限吗？">
+API 创建后无法更改权限类型。如需其他权限，请新建 API 并提交审批。
+</Accordion>
+
+<Accordion title="只读 API 需要配置 Co-Signer 吗？">
+只读 API 无需配置交易状态通知地址或 Co-Signer。
+</Accordion>
+
+<Accordion title="如何验证只读 API？">
+选择已授权的钱包，使用钱包 ID（`sub_wallet_id`）和币种标识（`symbol`）调用[获取钱包资产](/api-references/mpc-apis/apis/sub-wallet/subwallet-assets)，核对返回的资产信息。也可调用[获取转账记录](/api-references/mpc-apis/apis/withdraw/withdraw-list)核对已有转账，无需创建新地址或发起转账。 [对接测试](/api-references/mpc-apis/guide/test-flow)
+</Accordion>
 
 <Accordion title="我可以使用Keysecure API做什么？">
 Keysecure API可以帮助您实现以下功能：

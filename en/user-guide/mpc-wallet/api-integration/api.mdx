@@ -6,64 +6,54 @@ title: API Configuration
 
 Keysecure provides users with powerful and easy-to-integrate API tools that can help you automate workflows, quickly create and configure wallets, and receive all kinds of information about the wallet. Whether it's automating wallet management, transaction processes, or quickly viewing transaction information, it can be achieved through the API.
 
+MPC APIs support **Read-only** and **Full access**. Use the [Endpoint permissions](/api-references/mpc-apis/apis/permissions) table to choose the level you need.
+
+Each workspace supports up to five Read-only APIs and one Full access API. New APIs default to Read-only. Disabled APIs count toward the limit. Pending requests reserve a slot until approved, rejected, or canceled. Rejected or canceled requests release the slot.
+
 ##  Operation Procedure
 
 <Steps>
+<Step title="Select a workspace and permission">
+In Keysecure on the web, open the target workspace, go to API Management, and select Create API. Choose a permission level and follow the prompts to configure the IP allowlist and client system RSA public key.
 
-<Step title="Configure API">
-You can conveniently configure the API information of the MPC system on the web side of Keysecure for more flexible wallet management.
-
-<div className="w-full flex items-center justify-center">
-    <img src="/images/user-guide/api1en.png"/>
-</div>
-
-
-<Warning>
-**Important Note**
-Each MPC workspace can only configure one API. To ensure the effectiveness of the API function, the API configuration needs to be synchronized with the Co-Signer configuration. Only the workspace owner can configure the API information, and editing and modifying the information requires GA verification. Please refer to the [API documentation](/api-references/intro/custody-apis) for a detailed understanding of how to effectively dock the API.
-</Warning>
-
+You cannot change the permission after creation. To use a different permission, create a new API and submit it for approval.
 </Step>
 
+<Step title="Configure the API">
+Enter 1 to 10 IPv4 addresses, separated by commas.
 
-<Step title="API Field Filling">
-Please fill in the API information and submit a new API request. The API will only become effective after approval from the workspace strategy approver.
+- With **Read-only**, you do not need to configure a transaction status notification URL or a Co-Signer.
+- With **Full access**, follow the on-screen instructions to configure the settings required for your integration.
 
-* **IP Address:** Specifies the IP address that the API interface listens to, allowing requests only from a specific IP range.
-
-* **Notification Address:** The URL address used to receive transaction status notifications.
-
-* **Co-Signer Interface Address:** Specifies the API interface address of the Co-Signer service, ensuring the normal invocation of the Co-Signer service.
-
-* **Co-Signer RSA Public Key:** Used for encrypting and decrypting related data. Ensuring the correct RSA public key helps maintain communication security.
-
-* **Client System RSA Public Key:** Used to encrypt sensitive information and ensure that only the client system can decrypt it. Providing the correct RSA public key helps protect data security during communication.
-
-* **Remarks:** Records additional information related to API configuration, facilitating the understanding of special requirements or agreements by administrators and developers.
-
-<div className="w-full flex items-center justify-center">
-    <img src="/images/user-guide/api2en.png"/>
-</div>
-
-
-
+Use domain names for the transaction status notification URL and the Co-Signer endpoint. IP addresses and localhost are not supported.
 </Step>
 
-<Step title="Modify or enable API">
-Modifying the API requires approval from the workspace strategy approver, whereas disabling or enabling the API does not require approval.
-
-<Tip> 
-If you want to know more about Workspace Strategy，please visit [Strategy Engine - Workspace Strategy](/help-center/manage-mpc/strategy/workspcae)。
-</Tip>
-
-
-
-
-
+<Step title="Submit and check the status">
+Submit the request for approval. Once approved, the system attempts to enable the API automatically. Check the status of the corresponding APPID in API Management and wait until it shows Enabled before making requests.
 </Step>
 </Steps>
 
+### Manage existing APIs
+
+APIs created before Read-only access was introduced retain Full access. Their APPIDs, credentials, and enabled or disabled status remain unchanged.
+
+Find the API by APPID in API Management. Submit configuration changes or requests to re-enable a disabled API for approval under your workspace policy. The approval details show the permission level. Approving a configuration change preserves the current enabled or disabled status.
+
+[Workspace policies](/help-center/manage-mpc/strategy/workspcae)
+
 ##  Frequently Asked Questions
+
+<Accordion title="Can I change permissions after creation?">
+You cannot change the permission after creation. To use a different permission, create a new API and submit it for approval.
+</Accordion>
+
+<Accordion title="Do I need a Co-Signer for a Read-only API?">
+Read-only APIs do not require a transaction notification URL or Co-Signer configuration.
+</Accordion>
+
+<Accordion title="How do I test a Read-only API?">
+Choose an authorized wallet. Pass its `sub_wallet_id` and `symbol` to [Get Wallet Assets](/api-references/mpc-apis/apis/sub-wallet/subwallet-assets) and compare the response with the wallet balance. You can also use [Get Transfer Records](/api-references/mpc-apis/apis/withdraw/withdraw-list) to reconcile existing transfers without creating an address or initiating a transfer. [Integration testing](/api-references/mpc-apis/guide/test-flow)
+</Accordion>
 
 <Accordion title="What can I do with the Keysecure API?">
 The Keysecure API can help you achieve the following:

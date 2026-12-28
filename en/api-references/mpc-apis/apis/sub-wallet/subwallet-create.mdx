@@ -4,6 +4,8 @@ api: POST /api/mpc/sub_wallet/create
 description: "Pass in the specified wallet name to create a new wallet for the MPC workspace"
 ---
 
+Requires **Full access**. [API permissions](/api-references/mpc-apis/apis/permissions)
+
 #### Request Parameters
 <ParamField query="sub_wallet_name" type="string" required>
     Name of wallet, up to 50 characters. No duplicate names., e.g.：mpc mining pool

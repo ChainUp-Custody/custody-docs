@@ -2,6 +2,8 @@
 title: 对接流程
 ---
 
+以下配置仅适用于全权限 API。只读 API 无需配置交易状态通知地址或 Co-Signer。 [API 权限](/api-references/mpc-apis/apis/permissions)
+
 API Co-Signer可以帮助用户实现审批和签名自动化，非常适合交易量大或活动频繁的工作站。如果您希望实现自动化交易，它是一个理想的选择。
 
 * Co-Signer在交易签名前会回调您的业务系统，得到授权通过后才能发起签名，否则无法进行交易。
