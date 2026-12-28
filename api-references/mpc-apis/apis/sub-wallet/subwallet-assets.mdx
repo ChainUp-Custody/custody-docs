@@ -4,6 +4,8 @@ api: GET /api/mpc/sub_wallet/assets
 description: "钱包余额信息"
 ---
 
+支持 **只读权限** 和 **全权限**。 [API 权限](/api-references/mpc-apis/apis/permissions)
+
 #### 请求参数数据结构
 <ParamField query="symbol" type="string" required>
     币种唯一标识，转账时使用，例：`ETH`

@@ -4,6 +4,8 @@ api: GET /api/mpc/billing/sync_deposit_list
 description: "Get all wallet receiving records under the workspace"
 ---
 
+Available with **Read-only** or **Full access**. [API permissions](/api-references/mpc-apis/apis/permissions)
+
 #### Request Parameters
 <ParamField query="max_id" type="string" required>
     Receiving record initial id, for example 100, the system will return all transaction information after 100.

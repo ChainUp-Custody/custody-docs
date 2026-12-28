@@ -2,17 +2,21 @@
 title: Overview
 ---
 
+Each API has its own `app_id`. New APIs default to Read-only. Both permissions require authentication and are limited to authorized data. Transactions initiated with Full access remain subject to applicable approval and signing rules. [API permissions](/api-references/mpc-apis/apis/permissions)
+
+Read-only APIs do not require a transaction notification URL or Co-Signer configuration.
+
 ## Domain and API Key
 
 
 | Production Environment Domain (https://openapi.chainup.com/) | Not applicable to the testing environment    |
 | :------------------------------------------------------------------------ | ------------------------------------------------- |
-| app_id:                                                                   | Obtain after creating a wallet                                  |
-| rsa_wallet_pub:                                                           | Custody system public key; Obtain from Custody system after creating a wallet    |
+| app_id: | Use the APPID of the selected API in API Management |
+| rsa_wallet_pub:                                                           | Custody system public key; Obtain from the selected API configuration    |
 | rsa_third_prv:                                                            | Client private key; Generated and saved independently                          |
-| rsa_third_pub:                                                            | Client public key; Generated independently; Configure in Custody system after creating a wallet |
+| rsa_third_pub:                                                            | Client public key; Generated independently; Configure for the selected API |
 | rsa_co_signer_pri:                                                        | Co-Signer private key; Generated using Co-Signer or generated and saved independently    |
-| rsa_co_signer_pub:                                                        | Co-Signer public key; Generated using Co-Signer or generated independently; Configure in Custody system after creating a wallet |
+| rsa_co_signer_pub:                                                        | Co-Signer public key; Generated using Co-Signer or generated independently; Configure for the selected API |
 
 
 ### RSA Public-Private Key Format
@@ -46,7 +50,7 @@ Noted：`rsa_public_key_2048.pem` is public key file，`private_pkcs8.pem` is pr
 
 | Param  | Type   | Required | Description                                               |
 | :----- | :----- | :------- | :-------------------------------------------------------- |
-| app_id | String | Required | Merchant unique identifier                                |
+| app_id | String | Required | Unique identifier of the API                                |
 | data   | String | Optional | `Data in JSON format` Encrypted string; encrypted with the Client's RSA private key, specific encryption information is described in the `Request Parameter Data Structure` of each interface |
 
 ```curl

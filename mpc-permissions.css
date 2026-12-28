@@ -1,0 +1,21 @@
+/* Keep endpoint permissions visible even in a narrow documentation pane. */
+.mpc-permissions table td {
+  min-width: 0 !important;
+}
+.mpc-permissions table :is(th, td):not(:first-child) {
+  width: 17%;
+}
+@media (max-width: 560px) {
+  .mpc-permissions table :is(th, td) {
+    padding-inline: 4px;
+    overflow-wrap: anywhere;
+  }
+  .mpc-permissions table :is(th, td):not(:first-child) {
+    min-width: 68px !important;
+    width: 24%;
+    overflow-wrap: normal;
+  }
+  .mpc-permissions table :is(th, td):nth-child(2) {
+    display: none;
+  }
+}

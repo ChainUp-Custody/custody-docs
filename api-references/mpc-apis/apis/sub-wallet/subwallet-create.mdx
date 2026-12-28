@@ -4,6 +4,8 @@ api: POST /api/mpc/sub_wallet/create
 description: "为工作站创建一个新钱包"
 ---
 
+仅支持 **全权限**。 [API 权限](/api-references/mpc-apis/apis/permissions)
+
 #### 请求参数数据结构
 <ParamField query="sub_wallet_name" type="string" required>
     钱包名称，`最大支持50个字符`，同一钱包下钱包不能重名，例：mpc矿池

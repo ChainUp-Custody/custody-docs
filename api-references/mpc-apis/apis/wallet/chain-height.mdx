@@ -4,6 +4,8 @@ api: GET /api/mpc/chain_height
 description: "获取指定网络的区块最新块高"
 ---
 
+支持 **只读权限** 和 **全权限**。 [API 权限](/api-references/mpc-apis/apis/permissions)
+
 #### 请求参数数据结构
 <ParamField query="base_symbol" type="string" required>
     网络币种名称，币种唯一标识，例：`ETH`

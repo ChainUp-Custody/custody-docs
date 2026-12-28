@@ -1,0 +1,114 @@
+---
+title: API 权限
+description: "选择适合业务的权限，查看每个接口支持的权限类型。"
+---
+
+请根据需要调用的接口选择 MPC API 的权限类型。
+
+- 使用**只读权限**时，仅可调用下方清单中「只读权限」列标为「支持」的接口。
+- 使用**全权限**时，可调用本页「接口权限清单」中列出的全部接口。
+
+每个 API 都有独立的 `app_id`。创建时默认选择只读权限。两种权限均须通过身份验证，且只能访问已授权的数据。全权限 API 发起的交易仍须遵循适用的审批和签名规则。
+
+## 接口权限清单
+
+只读权限支持以下 34 个接口中的 22 个，全权限支持全部 34 个。请选择接口名称查看请求路径及示例。
+
+<Note>
+请求方法不能单独决定权限。[查询地址](/api-references/mpc-apis/apis/sub-wallet/subwallet-get-address)和[获取 NFT 信息](/api-references/mpc-apis/apis/nft/nft-info)均使用 POST，只读 API 也可以调用。
+</Note>
+
+<div className="mpc-permissions">
+
+### 工作站
+
+| 接口 | 方法 | 只读权限 | 全权限 |
+| :--- | :--- | :---: | :---: |
+| [获取工作站开通的网络](/api-references/mpc-apis/apis/wallet/open-coin) | GET | 支持 | 支持 |
+| [获取MPC币种详情](/api-references/mpc-apis/apis/wallet/coin-list) | GET | 支持 | 支持 |
+| [获取网络最新块高](/api-references/mpc-apis/apis/wallet/chain-height) | GET | 支持 | 支持 |
+| [预估转账消耗的矿工费](/api-references/mpc-apis/apis/wallet/minner-fee) | GET | 支持 | 支持 |
+
+### 钱包
+
+| 接口 | 方法 | 只读权限 | 全权限 |
+| :--- | :--- | :---: | :---: |
+| [创建 MPC 钱包](/api-references/mpc-apis/apis/sub-wallet/subwallet-create) | POST | 不支持 | 支持 |
+| [创建地址](/api-references/mpc-apis/apis/sub-wallet/subwallet-create-address) | POST | 不支持 | 支持 |
+| [查询地址](/api-references/mpc-apis/apis/sub-wallet/subwallet-get-address) | POST | 支持 | 支持 |
+| [获取钱包资产](/api-references/mpc-apis/apis/sub-wallet/subwallet-assets) | GET | 支持 | 支持 |
+| [获取地址资产](/api-references/mpc-apis/apis/sub-wallet/subwallet-address-assets) | GET | 支持 | 支持 |
+| [修改钱包状态](/api-references/mpc-apis/apis/sub-wallet/subwallet-show-status) | POST | 不支持 | 支持 |
+| [验证地址信息](/api-references/mpc-apis/apis/sub-wallet/subwallet-address-info) | GET | 支持 | 支持 |
+
+### 转账
+
+| 接口 | 方法 | 只读权限 | 全权限 |
+| :--- | :--- | :---: | :---: |
+| [转账](/api-references/mpc-apis/apis/withdraw/withdraw) | POST | 不支持 | 支持 |
+| [获取转账记录](/api-references/mpc-apis/apis/withdraw/withdraw-list) | GET | 支持 | 支持 |
+| [同步转账记录](/api-references/mpc-apis/apis/withdraw/withdraw-sync-list) | GET | 支持 | 支持 |
+| [转账交易加速](/api-references/mpc-apis/apis/withdraw/withdraw-accelerate) | POST | 不支持 | 支持 |
+
+### 收款
+
+| 接口 | 方法 | 只读权限 | 全权限 |
+| :--- | :--- | :---: | :---: |
+| [获取收款记录](/api-references/mpc-apis/apis/deposit/deposit-list) | GET | 支持 | 支持 |
+| [同步收款记录](/api-references/mpc-apis/apis/deposit/deposit-sync-list) | GET | 支持 | 支持 |
+
+### 归集
+
+| 接口 | 方法 | 只读权限 | 全权限 |
+| :--- | :--- | :---: | :---: |
+| [获取归集钱包](/api-references/mpc-apis/apis/consolidation/consolidation-subwallet) | GET | 支持 | 支持 |
+| [设置归集策略](/api-references/mpc-apis/apis/consolidation/consolidation-symbol-set) | POST | 不支持 | 支持 |
+| [同步归集记录](/api-references/mpc-apis/apis/consolidation/consolidation-sync-list) | GET | 支持 | 支持 |
+
+### Web3 交易
+
+| 接口 | 方法 | 只读权限 | 全权限 |
+| :--- | :--- | :---: | :---: |
+| [创建 Web3 交易](/api-references/mpc-apis/apis/web3/web3-create) | POST | 不支持 | 支持 |
+| [加速 Web3 交易](/api-references/mpc-apis/apis/web3/web3-pending) | POST | 不支持 | 支持 |
+| [获取 Web3 交易记录](/api-references/mpc-apis/apis/web3/web3-record-list) | GET | 支持 | 支持 |
+| [同步 Web3 交易记录](/api-references/mpc-apis/apis/web3/web3-record-sync-list) | GET | 支持 | 支持 |
+
+### NFT
+
+| 接口 | 方法 | 只读权限 | 全权限 |
+| :--- | :--- | :---: | :---: |
+| [获取 NFT 信息](/api-references/mpc-apis/apis/nft/nft-info) | POST | 支持 | 支持 |
+
+### Babylon 质押
+
+| 接口 | 方法 | 只读权限 | 全权限 |
+| :--- | :--- | :---: | :---: |
+| [质押](/api-references/mpc-apis/apis/babylon/stake) | POST | 不支持 | 支持 |
+| [到期提现](/api-references/mpc-apis/apis/babylon/unstake) | POST | 不支持 | 支持 |
+| [未到期赎回](/api-references/mpc-apis/apis/babylon/unbond) | POST | 不支持 | 支持 |
+| [获取质押记录](/api-references/mpc-apis/apis/babylon/stake-list) | GET | 支持 | 支持 |
+| [获取质押记录详情（按 stake_id）](/api-references/mpc-apis/apis/babylon/stake-details) | GET | 支持 | 支持 |
+| [获取质押记录详情（按 request_id）](/api-references/mpc-apis/apis/babylon/stake-details-by-req-id) | GET | 支持 | 支持 |
+
+### TRON 资源代理
+
+| 接口 | 方法 | 只读权限 | 全权限 |
+| :--- | :--- | :---: | :---: |
+| [购买 TRON 网络交易资源](/api-references/mpc-apis/apis/tron/delegate-create) | POST | 不支持 | 支持 |
+| [获取 TRON 资源购买记录](/api-references/mpc-apis/apis/tron/delegate-record-list) | GET | 支持 | 支持 |
+| [同步 TRON 资源购买记录](/api-references/mpc-apis/apis/tron/delegate-record-sync-list) | GET | 支持 | 支持 |
+
+</div>
+
+## 常见问题
+
+<Accordion title="创建后可以切换权限吗？">
+API 创建后无法更改权限类型。如需其他权限，请新建 API 并提交审批。
+</Accordion>
+
+<Accordion title="只读 API 需要配置 Co-Signer 吗？">
+只读 API 无需配置交易状态通知地址或 Co-Signer。
+</Accordion>
+
+[配置 API](/user-guide/mpc-wallet/api-integration/api) · [对接测试](/api-references/mpc-apis/guide/test-flow)

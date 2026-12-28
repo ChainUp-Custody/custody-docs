@@ -4,6 +4,8 @@ api: GET /api/mpc/billing/withdraw_list
 description: "获取工作站下所有钱包特定ID的转账记录"
 ---
 
+支持 **只读权限** 和 **全权限**。 [API 权限](/api-references/mpc-apis/apis/permissions)
+
 #### 请求参数数据结构
 <ParamField query="ids" type="string" required>
     多`request_id`的字符串，英文逗号分割

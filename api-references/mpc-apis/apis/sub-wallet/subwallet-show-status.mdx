@@ -4,6 +4,8 @@ api: POST /api/mpc/sub_wallet/change_show_status
 description: "指定钱包在app、web客户端的展示情况，不展示无法在app发起交易"
 ---
 
+仅支持 **全权限**。 [API 权限](/api-references/mpc-apis/apis/permissions)
+
 #### 请求参数数据结构
 <ParamField query="sub_wallet_ids" type="string" required>
     多个钱包id的字符串，英文逗号分割
