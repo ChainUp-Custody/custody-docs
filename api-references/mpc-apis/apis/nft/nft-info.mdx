@@ -4,6 +4,10 @@ api: POST /api/nft/info
 description: "获取NFT图片，名称等数据"
 ---
 
+支持 **只读权限** 和 **全权限**。 [API 权限](/api-references/mpc-apis/apis/permissions)
+
+此 POST 请求仅查询 NFT 信息。
+
 #### 请求参数数据结构
 <ParamField query="base_symbol" type="string" required>
     区块链网络的原生代币种名称，币种唯一标识，例：`ETH`

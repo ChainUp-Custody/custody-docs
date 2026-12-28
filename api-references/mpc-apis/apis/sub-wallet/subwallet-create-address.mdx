@@ -4,6 +4,10 @@ api: POST /api/mpc/sub_wallet/create/address
 description: "为指定的币种创建地址；同一钱包可创建多个币种地址，Memo类型则会创建多个Memo。"
 ---
 
+仅支持 **全权限**。 [API 权限](/api-references/mpc-apis/apis/permissions)
+
+如需查询已有地址，请使用[查询地址](/api-references/mpc-apis/apis/sub-wallet/subwallet-get-address)。
+
 #### 请求参数数据结构
 <ParamField query="sub_wallet_id" type="integer" required>
     钱包id

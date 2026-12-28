@@ -113,6 +113,7 @@
                 "group": "API接口",
                 "pages": [
                   "api-references/mpc-apis/apis/description",
+                  "api-references/mpc-apis/apis/permissions",
                   {
                     "group": "工作站",
                     "pages": [

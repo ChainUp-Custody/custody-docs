@@ -4,6 +4,10 @@ api: GET /api/mpc/sub_wallet/address/info
 description: "查询地址对应在系统中的用户信息"
 ---
 
+支持 **只读权限** 和 **全权限**。 [API 权限](/api-references/mpc-apis/apis/permissions)
+
+仅返回当前 APPID 所属商户的地址关联信息。
+
 #### 请求参数数据结构
 <ParamField query="address" type="string" required>
     任意地址

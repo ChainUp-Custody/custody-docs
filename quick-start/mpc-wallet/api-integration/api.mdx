@@ -29,38 +29,32 @@ Keysecure提供了强大且易于集成的 API工具，以自动化您的工作�
 
 您可以在Keysecure的Web端方便地配置MPC系统的API信息，实现更灵活的钱包管理。
 
+MPC API 支持**只读权限**和**全权限**。请参考 [API 权限清单](/api-references/mpc-apis/apis/permissions)，按业务需求选择权限。
 
+每个工作站最多可创建 5 个只读 API 和 1 个全权限 API。
 
+### 连接工作站
 
-<Warning>
-**重要提示**
+在 Keysecure Web 端进入目标工作站，打开「API 管理」，点击「创建 API」。选择权限，按页面提示配置 IP 白名单和客户系统 RSA 公钥。
 
-一个MPC工作站仅能配置一个API。为确保API功能生效，API配置需要与Co-Signer配置同步进行。
+请绑定 1 至 10 个 IPv4 地址，多个地址用英文逗号分隔。
 
-工作站所有用户都可以管理API功能，API信息的新增或修改需要通过工作站策略审批后才可生效。
+- **只读权限**无需配置交易状态通知地址或 Co-Signer。
+- **全权限**请根据业务需求，按页面提示完成相关配置。
 
-请参考[API文档](/api-references/intro/custody-apis)，详细了解如何有效地对接API。
+提交申请后，审批通过时系统会自动尝试启用该 API。请在「API 管理」列表中核对对应 APPID 的状态，显示「已启用」后再调用。
 
-通过配置MPC系统的API信息，您将能够更加方便地使用API功能，实现更灵活、高效的数字资产管理。
-</Warning>
+[配置 API](/user-guide/mpc-wallet/api-integration/api)
 
+### 验证接入
 
-### API管理
-
-在Keysecure Web端中，使用【**API管理**】模块 。
-
-创建或编辑MPC系统的API信息，并等待工作站策略审批完成。
-
-<Tip>
-启用或停用API无需审批。
-</Tip>
-
-
-
+选择已授权的钱包，使用钱包 ID（`sub_wallet_id`）和币种标识（`symbol`）调用[获取钱包资产](/api-references/mpc-apis/apis/sub-wallet/subwallet-assets)，核对返回的资产信息。也可调用[获取转账记录](/api-references/mpc-apis/apis/withdraw/withdraw-list)核对已有转账，无需创建新地址或发起转账。 [对接测试](/api-references/mpc-apis/guide/test-flow)
 
 ### API字段
 
-您需要提供以下字段信息来完成API配置：
+请根据所选权限填写页面显示的字段。交易状态通知地址、Co-Signer 接口地址和 Co-Signer RSA 公钥仅适用于全权限 API。
+
+填写交易状态通知地址和 Co-Signer 接口地址时，请使用域名，不支持 IP 地址或 localhost。
 
 **绑定IP地址**
 

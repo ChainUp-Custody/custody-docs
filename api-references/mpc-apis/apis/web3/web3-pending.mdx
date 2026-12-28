@@ -4,6 +4,8 @@ api: POST /api/mpc/web3/pending
 description: "Web3交易签名完成后，若交易广播时间过长，可以为交易重新指定更高额的手续费，加速区块链确认。"
 ---
 
+仅支持 **全权限**。 [API 权限](/api-references/mpc-apis/apis/permissions)
+
 #### 请求参数数据结构
 <ParamField query="trans_id" type="integer" required>
     Web3交易ID

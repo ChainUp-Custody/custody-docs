@@ -2,16 +2,20 @@
 title: 统一说明
 ---
 
+每个 API 都有独立的 `app_id`。创建时默认选择只读权限。两种权限均须通过身份验证，且只能访问已授权的数据。全权限 API 发起的交易仍须遵循适用的审批和签名规则。 [API 权限](/api-references/mpc-apis/apis/permissions)
+
+只读 API 无需配置交易状态通知地址或 Co-Signer。
+
 ## I. 域名及API密钥
 
 | 生产环境域名 (https://openapi.keysecure.io/) | 不支持测试环境  |
 | :---------------------------- | ------------------------------------------------- |
-| app_id:                       | 请创建钱包后获取                                  |
-| rsa_wallet_pub:               | Keysecure系统公钥；请创建钱包后从Keysecure系统获取    |
+| app_id: | 在 API 管理中查看对应 API 的 APPID |
+| rsa_wallet_pub:               | Keysecure系统公钥；从对应的 API 配置中获取    |
 | rsa_third_prv:                | 客户私钥；自主生成、保存                          |
-| rsa_third_pub:                | 客户公钥；自主生成；请创建钱包后配置到Keysecure系统 |
+| rsa_third_pub:                | 客户公钥；自主生成；在对应 API 中配置 |
 | rsa_co_signer_pri:            | Co-Signer私钥；使用Co-Signer生成，或自主生成、保存    |
-| rsa_co_signer_pub:            | Co-Signer公钥；使用Co-Signer生成，或自主生成；请创建钱包后配置到Keysecure系统 |
+| rsa_co_signer_pub:            | Co-Signer公钥；使用Co-Signer生成，或自主生成；在对应 API 中配置 |
 
 
 ### RSA公私钥格式
@@ -44,7 +48,7 @@ openssl pkcs8 -topk8 -inform PEM -in rsa_private_key.pem -outform pem -nocrypt -
 
 | Param  | 类型   | 是否必须 | 说明                                                      |
 | :----- | :----- | :------- | :-------------------------------------------------------- |
-| app_id | String | 必须     | 商户唯一标识                                              |
+| app_id | String | 必须     | 当前 API 的唯一标识                                              |
 | data   | String | 可选     | `json格式的数据`加密之后的字符串；客户的RSA私钥加密，具体加密信息见各接口 `请求参数数据结构` |
 
 ```curl

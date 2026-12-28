@@ -4,6 +4,8 @@ api: POST /api/mpc/sub_wallet/change_show_status
 description: " You can specify whether the wallet is displayed on the user side. If set to display, the wallet will be displayed on the user side, including the App and PC systems, and manual operations can be performed; if it is set to not display, the wallet will not be displayed on the user side and can only be operated via OpenAPI."
 ---
 
+Requires **Full access**. [API permissions](/api-references/mpc-apis/apis/permissions)
+
 #### Request Parameters
 <ParamField query="sub_wallet_ids" type="string" required>
     A string of multiple wallet ids, separated by commas

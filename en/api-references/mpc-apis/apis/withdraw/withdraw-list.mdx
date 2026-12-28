@@ -4,6 +4,8 @@ api: GET /api/mpc/billing/withdraw_list
 description: "Get all wallet transfer records after a specific transaction ID for all wallets under the workspace"
 ---
 
+Available with **Read-only** or **Full access**. [API permissions](/api-references/mpc-apis/apis/permissions)
+
 #### Request Parameters
 <ParamField query="ids" type="string" required>
     many `request_id` string, separated by commas, return up to 100 records.

@@ -4,6 +4,8 @@ api: GET /api/mpc/babylon/stake_list
 description: "获取大于特定ID的质押记录，每次返回20条数据"
 ---
 
+支持 **只读权限** 和 **全权限**。 [API 权限](/api-references/mpc-apis/apis/permissions)
+
 #### 请求参数数据结构
 <ParamField query="max_id" type="string" required>
     质押记录起始stake_id，例100，系统将返回100后的20条交易信息

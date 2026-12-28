@@ -4,6 +4,10 @@ api: GET /api/mpc/sub_wallet/address/info
 description: "Input a specific address and get the response of the corresponding custody user and coin information"
 ---
 
+Available with **Read-only** or **Full access**. [API permissions](/api-references/mpc-apis/apis/permissions)
+
+This endpoint returns address information only for the merchant associated with the current APPID.
+
 #### Request Parameter Structure
 <ParamField query="address" type="string" required>
     Any address
