@@ -6,11 +6,10 @@ ChainUp Custody 对于MPC技术的整体实施应用能够保证您的投资资�
 
 MPC协议的性质允许用户了解哪些私钥分片参与和签署，但其协议的性质不要求参与者对外披露他们的身份，这意味着每一方的输入都是保密的。同时MPC会保证签名生成方的在网络上是私密不可见的，在保护其个人数据隐私的同时，保证多方协作和交易可信度。
 
-开发者可以根据下述流程快速完成ChainUp Custody - MPC系统API的接入工作：
+## 接入流程
 
-<div className="w-full flex items-center justify-center">
-    <img src="/images/apis/mpc-process_cn.png" width="600"/>
-</div>
+1. [开通账户并准备工作站](/api-references/mpc-apis/guide/create-account)。
+2. 根据业务选择[API 权限](/api-references/mpc-apis/apis/permissions)，完成[功能配置](/api-references/mpc-apis/guide/function-set)。
+3. 确认 API 已启用后，按权限完成[对接测试](/api-references/mpc-apis/guide/test-flow)。
 
-
-
+只读 API 无需配置交易状态通知地址或 Co-Signer。

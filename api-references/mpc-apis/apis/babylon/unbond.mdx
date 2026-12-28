@@ -4,6 +4,8 @@ api: POST /api/mpc/babylon/unbond
 description: "赎回有锁定期，到期后需要再发起一笔unstake请求"
 ---
 
+仅支持 **全权限**。 [API 权限](/api-references/mpc-apis/apis/permissions)
+
 #### 请求参数数据结构
 <ParamField query="id" type="integer" required>
     平台stake_id

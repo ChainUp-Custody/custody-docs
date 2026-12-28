@@ -28,32 +28,32 @@ Quickly retrieve wallet address information and transaction details, allowing us
 
 You can easily configure the API information for the MPC System on the Custody Web version for more flexible wallet management.
 
-<Warning>
-**Important Note**
+MPC APIs support **Read-only** and **Full access**. Use the [Endpoint permissions](/api-references/mpc-apis/apis/permissions) table to choose the level you need.
 
-An MPC Workspace can only configure one API. To ensure the functionality of the API, API configuration needs to be synchronized with Co-Signer configuration.
+Each workspace supports up to five Read-only APIs and one Full access API.
 
-All users in the workspace can manage the API functions. Any addition or modification of API information requires approval through the workspace strategy before it can take effect.
+### Connect to a workspace
 
-Refer to the API documentation for detailed information on effective API integration: [API Documentation](/api-references/intro/custody-apis).
+In Custody on the web, open the target workspace, go to API Management, and select Create API. Choose a permission level and follow the prompts to configure the IP allowlist and client system RSA public key.
 
-By configuring the API information for the MPC System, you will be able to use API features more conveniently, enabling more flexible and efficient digital asset management.
-</Warning>
+Enter 1 to 10 IPv4 addresses, separated by commas.
 
-###  API Management
+- With **Read-only**, you do not need to configure a transaction status notification URL or a Co-Signer.
+- With **Full access**, follow the on-screen instructions to configure the settings required for your integration.
 
-In the Custody PC(Web) version, use the "**API Management**."
+Submit the request for approval. Once approved, the system attempts to enable the API automatically. Check the status of the corresponding APPID in API Management and wait until it shows Enabled before making requests.
 
+[Configure an API](/user-guide/mpc-wallet/api-integration/api)
 
-Create or edit API information in the MPC system and wait for the workspace strategy approval to complete.
+### Verify the integration
 
-<Tip>
-Enabling or disabling the API does not require approval.
-</Tip>
+Choose an authorized wallet. Pass its `sub_wallet_id` and `symbol` to [Get Wallet Assets](/api-references/mpc-apis/apis/sub-wallet/subwallet-assets) and compare the response with the wallet balance. You can also use [Get Transfer Records](/api-references/mpc-apis/apis/withdraw/withdraw-list) to reconcile existing transfers without creating an address or initiating a transfer. [Integration testing](/api-references/mpc-apis/guide/test-flow)
 
 ###  Configuration Fields
 
-You need to provide the following information to complete API configuration:
+Complete the fields shown for the selected permission. The transaction status notification URL, Co-Signer endpoint, and Co-Signer RSA public key apply only to Full access.
+
+Use domain names for the transaction status notification URL and the Co-Signer endpoint. IP addresses and localhost are not supported.
 
 **Bind IP Address**
 

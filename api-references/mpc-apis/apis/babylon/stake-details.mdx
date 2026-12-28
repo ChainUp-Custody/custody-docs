@@ -4,6 +4,8 @@ api: GET /api/mpc/babylon/details
 description: "获取指定stake_id集合的质押记录"
 ---
 
+支持 **只读权限** 和 **全权限**。 [API 权限](/api-references/mpc-apis/apis/permissions)
+
 #### 请求参数数据结构
 <ParamField query="ids" type="string" required>
     多个质押`stake_id`的字符串，英文逗号分割

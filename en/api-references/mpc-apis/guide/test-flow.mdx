@@ -2,9 +2,15 @@
 title: Integration Testing
 ---
 
-To facilitate clients in quickly and conveniently integrating the system, ChainUp has outlined the core processes based on past client integration experiences, focusing on the integration solutions for [**Get Receiving(Deposit) Address**] , [**User Receiving(Deposit)**] and [**User Transfer (Withdrawal)**]. The details are as follows:
+## Test Read-only access
 
-## Get Receiving Address
+Choose an authorized wallet. Pass its `sub_wallet_id` and `symbol` to [Get Wallet Assets](/api-references/mpc-apis/apis/sub-wallet/subwallet-assets) and compare the response with the wallet balance. You can also use [Get Transfer Records](/api-references/mpc-apis/apis/withdraw/withdraw-list) to reconcile existing transfers without creating an address or initiating a transfer.
+
+## Test Full access
+
+Full access is required to complete the entire flow, including creating wallets and addresses or initiating transfers. You can use Read-only access to query existing data. [API permissions](/api-references/mpc-apis/apis/permissions)
+
+### Get Receiving Address
 
 - Create a wallet `/api/mpc/sub_wallet/create`
 
@@ -23,7 +29,7 @@ Addresses support two types: system addresses and user addresses. The `system ad
 </div>
 
 
-## User Receiving (Deposit)
+### User Receiving (Deposit)
 - Users complete registration within the client system.
 
 - When users view the coin receiving address in the frontend, the client system assigns a coin address to the user.
@@ -42,7 +48,7 @@ Addresses support two types: system addresses and user addresses. The `system ad
     <img src="/images/apis/mpc-user-deposit_en.png" width="600"/>
 </div>
 
-## User Transfer (Withdrawal)
+### User Transfer (Withdrawal)
 
 - Users initiate a transfer in the client system.
 

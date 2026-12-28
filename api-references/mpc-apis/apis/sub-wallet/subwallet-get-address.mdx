@@ -4,6 +4,10 @@ api: POST /api/mpc/sub_wallet/get/address/list
 description: "查询钱包下对应币种的地址信息"
 ---
 
+支持 **只读权限** 和 **全权限**。 [API 权限](/api-references/mpc-apis/apis/permissions)
+
+此接口仅查询已有地址。生成新地址请使用[创建地址](/api-references/mpc-apis/apis/sub-wallet/subwallet-create-address)。
+
 #### 请求参数数据结构
 <ParamField query="sub_wallet_id" type="integer" required>
     钱包id

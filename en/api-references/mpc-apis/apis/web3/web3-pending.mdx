@@ -4,6 +4,8 @@ api: POST /api/mpc/web3/pending
 description: "When a transfer is signed but has not been confirmed on the blockchain for a long time, it can be speed up by specifying a higher fee."
 ---
 
+Requires **Full access**. [API permissions](/api-references/mpc-apis/apis/permissions)
+
 #### Request Parameters
 <ParamField query="trans_id" type="integer" required>
     Web3 transaction ID
